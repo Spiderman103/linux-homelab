@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Cybersecurity Home Lab: Network Layout</text>
+
+  <!-- Host -->
+  <rect x="240" y="50" width="730" height="520" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="260" y="74" font-size="15" font-weight="bold" fill="#1f2937">Host: Arch Linux laptop</text>
+  <text x="260" y="92" font-size="12" fill="#4b5563">KVM + QEMU + libvirt (managed with virt-manager)</text>
+
+  <!-- Internet -->
+  <ellipse cx="110" cy="135" rx="80" ry="45" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="110" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#0c4a6e">Internet</text>
+  <line x1="190" y1="137" x2="270" y2="137" stroke="#15803d" stroke-width="3"/>
+  <text x="228" y="126" text-anchor="middle" font-size="12" fill="#15803d">NAT</text>
+
+  <!-- default switch -->
+  <rect x="270" y="120" width="670" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="605" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">Virtual network "default"  |  NAT  |  192.168.122.0/24  |  internet access via host</text>
+
+  <!-- lab switch -->
+  <rect x="270" y="340" width="670" height="34" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="605" y="362" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">Virtual network "lab"  |  ISOLATED  |  192.168.100.0/24  |  no uplink</text>
+
+  <!-- blocked path -->
+  <path d="M110,180 V357 H240" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <line x1="98" y1="285" x2="122" y2="309" stroke="#dc2626" stroke-width="4"/>
+  <line x1="122" y1="285" x2="98" y2="309" stroke="#dc2626" stroke-width="4"/>
+  <text x="110" y="388" text-anchor="middle" font-size="12" fill="#b91c1c">lab has no route</text>
+  <text x="110" y="404" text-anchor="middle" font-size="12" fill="#b91c1c">to the internet</text>
+
+  <!-- Kali -->
+  <rect x="300" y="200" width="230" height="100" rx="8" fill="#e8f0fe" stroke="#1a56db" stroke-width="2"/>
+  <text x="415" y="224" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Kali Linux 2026.3</text>
+  <text x="415" y="244" text-anchor="middle" font-size="12" fill="#374151">Attacker box</text>
+  <text x="415" y="268" text-anchor="middle" font-size="12" fill="#111827">eth0 → default  192.168.122.x</text>
+  <text x="415" y="286" text-anchor="middle" font-size="12" fill="#111827">eth1 → lab  192.168.100.x</text>
+  <line x1="415" y1="154" x2="415" y2="200" stroke="#15803d" stroke-width="3"/>
+  <text x="425" y="182" font-size="12" fill="#15803d">eth0</text>
+  <line x1="415" y1="300" x2="415" y2="340" stroke="#6d28d9" stroke-width="3"/>
+  <text x="425" y="325" font-size="12" fill="#6d28d9">eth1</text>
+
+  <!-- Ubuntu -->
+  <rect x="640" y="200" width="230" height="100" rx="8" fill="#fff4e5" stroke="#c2410c" stroke-width="2"/>
+  <text x="755" y="224" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c2d12">Ubuntu Server 26.04.1 LTS</text>
+  <text x="755" y="244" text-anchor="middle" font-size="12" fill="#374151">Normal server / future defender</text>
+  <text x="755" y="268" text-anchor="middle" font-size="12" fill="#111827">lab  192.168.100.x</text>
+  <text x="755" y="286" text-anchor="middle" font-size="12" fill="#111827">NAT NIC for installs/updates</text>
+  <line x1="755" y1="154" x2="755" y2="200" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="765" y="182" font-size="12" fill="#15803d">optional</text>
+  <line x1="755" y1="300" x2="755" y2="340" stroke="#6d28d9" stroke-width="3"/>
+  <text x="765" y="325" font-size="12" fill="#6d28d9">lab</text>
+
+  <!-- Metasploitable -->
+  <rect x="640" y="440" width="230" height="100" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="755" y="464" text-anchor="middle" font-size="15" font-weight="bold" fill="#7f1d1d">Metasploitable 2</text>
+  <text x="755" y="484" text-anchor="middle" font-size="12" fill="#374151">Intentionally vulnerable target</text>
+  <text x="755" y="508" text-anchor="middle" font-size="12" fill="#111827">lab only  192.168.100.x</text>
+  <text x="755" y="526" text-anchor="middle" font-size="12" fill="#b91c1c">never on default, never bridged</text>
+  <line x1="755" y1="374" x2="755" y2="440" stroke="#6d28d9" stroke-width="3"/>
+  <text x="765" y="410" font-size="12" fill="#6d28d9">lab only</text>
+
+  <text x="500" y="592" text-anchor="middle" font-size="11" fill="#6b7280">Addresses are DHCP examples and can change between boots.</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="618" x2="70" y2="618" stroke="#15803d" stroke-width="3"/>
+  <text x="78" y="622" font-size="12" fill="#111827">default: NAT</text>
+  <line x1="230" y1="618" x2="260" y2="618" stroke="#6d28d9" stroke-width="3"/>
+  <text x="268" y="622" font-size="12" fill="#111827">lab: isolated</text>
+  <line x1="410" y1="618" x2="440" y2="618" stroke="#15803d" stroke-width="3" stroke-dasharray="6,4"/>
+  <text x="448" y="622" font-size="12" fill="#111827">optional NAT NIC</text>
+  <line x1="620" y1="618" x2="650" y2="618" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <text x="658" y="622" font-size="12" fill="#111827">blocked (no route)</text>
+</svg>
